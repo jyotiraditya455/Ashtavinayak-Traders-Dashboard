@@ -1,0 +1,143 @@
+body {
+    background-image: url("bg_login.JPG");
+    background-size: cover;
+    height: 100dvh;
+    width: 100%;
+    background-position: center;
+    font-family: "Poppins", sans-serif;
+    
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    
+}
+
+.container {
+    /* background-color: white;
+    padding: 40px;
+    border-radius: 10px;
+    box-shadow: 0px 10px 20px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    max-width: 400px; */
+    background: rgb(0, 0, 0, 0.1);
+    width: 350px;
+    height: 100%;
+    padding: 28px;
+    padding-bottom: 5px;
+    border-radius: 16px;
+    border: solid 5px rgb(255, 255, 255, 0.1);
+    backdrop-filter: blur(5px);
+    box-shadow: 0px 0px 30px 20px rgb(0, 0, 0, 0.1);
+    color: white;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+h1 {
+    text-align: center;
+    color: #ffffff;
+    margin-bottom: 25px;
+    margin-top: 0%;
+    font-size: 32px;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    color: #ffffff;
+    font-size: 16px;
+    margin-bottom: 5px;
+}
+
+.form-group input {
+    width: 300px;
+    padding: 10px;
+    font-size: 16px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    box-sizing: border-box;
+}
+
+.form-group input:focus {
+    border-color: #f5bf2a;
+    outline: none;
+}
+
+.eye-icon {
+    position: absolute;
+    right: 65px;
+    margin-top: 10px;
+    cursor: pointer;
+    color: #7b7b7b;
+    font-size: 18px;
+    transition: color 0.3s;
+}
+
+.eye-icon:hover {
+    color: #2a2a2a;
+}
+
+.btn-container{
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+}
+.btn {
+    /* background-color: #f5bf2a;
+    color: white;
+    padding: 12px;
+    border: none;
+    width: 50%;
+    border-radius: 5px;
+    font-size: 18px;
+    cursor: pointer;
+    transition: background-color 0.3s ease; */
+    width: 50%;
+    margin: 10px;
+    padding: 10px 0;
+    background: #f5bf2a;
+    border-style: solid;
+    border-color: #f5bf2a;
+    border-width: 2px;
+    border-radius: 10px;
+    color: white;
+    font-weight: bold;
+    font-size: 15px;
+    cursor: pointer;
+    outline: transparent 3px solid;
+    transition: 0.1s;
+}
+
+.btn:hover {
+    /* border-color: white; */
+    color: #7b7b7b;
+    background-color: white;
+    transition: background-color 0.4s ease;
+}
+
+.form-footer {
+    text-align: center;
+    margin-top: 0%;
+}
+
+.form-footer p {
+    font-size: 14px;
+    color: #ffffff;
+}
+
+.form-footer span {
+    color: #f5bf2a;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.form-footer span:hover {
+    text-decoration: underline;
+    color: #ffffff;
+}

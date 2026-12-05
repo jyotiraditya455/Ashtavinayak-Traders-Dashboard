@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ashtavinayak Traders</title>
+    <link rel="stylesheet" href="main.css">
+    <script src="/javascript-backend-files/login.js"></script>
+    <!-- <script src="/javascript-backend-files/customer.js"></script> -->
+
+    <script src="https://kit.fontawesome.com/28303be088.js" crossorigin="anonymous"></script>
+    
+</head>
+<body>
+    <div class="container">
+
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <h2>Ashtavinayak Traders</h2>
+            </div>
+            <ul class="sidebar-menu">
+
+                <!-- HERE ALL THE href="" ARE TAKEN OUT BECAUSE OF IT OPENS NEW TAB AFTER CLICKING ON IT -->
+                <li><a  onclick="changeContent('home')">Home</a></li>
+                <li><a  onclick="changeContent('sales')">Sales</a></li>
+                <li><a  onclick="changeContent('bills'), loadBillsTable()">Bills</a></li>
+                <li><a  onclick="changeContent('customer')">Customer</a></li>
+                <li><a  onclick="changeContent('salary')">Salary</a></li>
+                <li><a  onclick="changeContent('reports')">Reports</a></li>
+            </ul>
+            <div class="log-out-container">
+                <p class="log-out" onclick="logout()">Log out</p>
+            </div>
+        </div>
+
+        <!-- Main All Content -->
+        <div class="main-content">
+            <!-- Home Content -->
+            <div id="home" class="content-section">
+                <div class="dashboard-container">
+                    <header class="dashboard-header">
+                        <h1>Dashboard</h1>
+                    </header>
+            
+                    <!-- Metrics Section -->
+                    <div class="metrics-container">
+                        <div class="metric-card">
+                            <h2>Customer</h2>
+                            <p id="customer-count">0</p>
+                        </div>
+                        <div class="metric-card">
+                            <h2>Labor</h2>
+                            <p id="labor-count">0</p>
+                        </div>
+                        <!-- <div class="metric-card">
+                            <h2>Admin</h2>
+                            <p>0</p>
+                        </div> -->
+                        
+                    </div>
+                    <div class="metrics-container">
+                        <div class="metric-card">
+                            <h2>Dues</h2>
+                            <p>0</p>
+                        </div>
+                        <div class="metric-card">
+                            <h2>Payable</h2>
+                            <p>0</p>
+                        </div>
+                        <div class="metric-card">
+                            <h2>Expense</h2>
+                            <p>0</p>
+                        </div>
+                    </div>
+            
+                    <!-- Options Section -->
+                    <div class="options-container">
+                        <button class="button-home" onclick="changeContent('customer')">View Customers</button>
+                        <button class="button-home" onclick="changeContent('salary')">View Labour</button>
+                    </div>
+                </div>
+            </div>
+
+            
+            <!-- sales Content -->
+            <div id="sales" class="content-section" style="display: none;">
+                <div class="sales-container">
+                    <header class="sales-header">
+                        <h1>Sales</h1>
+                    </header>
+            
+                    <!-- Customer Details Section -->
+                    <section class="customer-details">
+                        <h2>Customer Details</h2>
+                        <form>
+                            <div class="form-group">
+                                <label for="customer-select">Select Customer:</label>
+                                <select id="customer-select" onchange="fetchCustomerDetails()" required>
+                                    <option value="">-- Select a Customer --</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="customer-contact">Contact Number:</label>
+                                <input type="text" id="customer-contact" placeholder="Contact Number" readonly>
+                            </div>
+                            <div class="form-group">
+                                <label for="customer-address">Address:</label>
+                                <textarea id="customer-address" placeholder="Address" rows="3" readonly></textarea>
+                            </div>
+                        </form>
+                    </section>
+        
+                    <!-- Product Details Section -->
+                    <section class="product-details">
+                        <h2>Product Details</h2>
+                        <form>
+
+                            <div class="form-group">
+                                <div class="add-button-container">
+                                    <label for="product-name">Product Name:</label>
+                                    <button class="add-button" type="button" onclick="showPopup('productPopup')">Add Product</button>
+                                </div>
+                                <select id="product-name" required>
+                                    <option value="">-- Select a Product --</option>
+                                    <!-- Add more if needed -->
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <div class="add-button-container">
+                                    <label for="quantity">Quantity:</label>
+                                    <button class="add-button" type="button" onclick="showPopup('quantityPopup')">Add Quantity</button>
+                                </div>
+                                <select id="quantity" required>
+                                    <option value="">-- Select a Quantity --</option>
+                                    <!-- Add more if needed -->
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="price" class="label">Price:</label>
+                                <input type="number" id="price" placeholder="Enter price" required>
+                            </div>
+
+                            <div class="form-group">
+                                <div class="add-button-container">
+                                    <label for="Vehicle">Vehicle:</label>
+                                    <button class="add-button" type="button" onclick="showPopup('vehiclePopup')">Add Vehicle</button>
+                                </div>
+                                <select id="Vehicle" required>
+                                    <option value="">-- Select a Vehicle --</option>
+                                    <!-- Add more if needed -->
+                                </select>
+                                
+                            </div>
+                            <button class="btn-blue" onclick="addSaleToTable(event)">Add Sale</button>
+                        </form>
+
+                    </section>
+        
+
+                    <!-- Product Popup -->
+                    <div id="productPopup" class="form-popup" style="display: none;">
+                        <h3 class="sales-popup-form-item">Add Product</h3>
+                        <input class="sales-popup-form-item" type="text" id="new-product" placeholder="Enter product name" />
+                        <button class="btn-green" onclick="saveProduct()">Save</button>
+                        <button class="btn-red" onclick="closePopup('productPopup')">Cancel</button>
+                    </div>
+
+                    <!-- Quantity Popup -->
+                    <div id="quantityPopup" class="form-popup" style="display: none;">
+                        <h3 class="sales-popup-form-item">Add Quantity</h3>
+                        <input class="sales-popup-form-item" type="text" id="new-quantity" placeholder="Enter quantity type" />
+                        <button class="btn-green" onclick="saveQuantity()">Save</button>
+                        <button class="btn-red" onclick="closePopup('quantityPopup')">Cancel</button>
+                    </div>
+
+                    <!-- Vehicle Popup -->
+                    <div id="vehiclePopup" class="form-popup" style="display: none;">
+                        <h3 class="sales-popup-form-item">Add Vehicle</h3>
+                        <input class="sales-popup-form-item" type="text" id="new-vehicle" placeholder="Enter vehicle name/number" />
+                        <button class="btn-green" onclick="saveVehicle()">Save</button>
+                        <button class="btn-red" onclick="closePopup('vehiclePopup')">Cancel</button>
+                    </div>
+
+
+
+                    <!-- Bill Summary Table -->
+                    <section class="sales-calculation">
+                        <h2>Bill Summary</h2>
+                                                    
+                        <!-- <input class="bill-id-container" type="text" id="bill_id" placeholder="Bill ID" readonly> -->
+                        
+                        <table class="styled-table">
+                            <thead>
+                                <tr>
+                                    <th>#</th>
+                                    <th>Product</th>
+                                    <th>Quantity</th>
+                                    <th>Vehicle</th>
+                                    <th>Price</th>
+                                </tr>
+                            </thead>
+                            <tbody id="bill-summary-body"></tbody>
+                            <tfoot>
+                                <tr>
+                                    <td colspan="4" style="text-align: right;"><strong>Grand Total:</strong></td>
+                                    <td colspan="2" id="grand-total">₹0</td>
+                                </tr>
+                            </tfoot>
+                        </table>
+
+                        <div class="sales-button">
+                            <!-- <button class="btn-blue" onclick="clearBill()">Clear Bill</button> -->
+                            <button class="button-home" id="generateBillBtn" onclick="generateBill()">Generate Bill</button>
+                        </div>
+                    </section>
+
+                </div>
+            </div>
+            
+
+            <!-- Bills Content -->
+            <div id="bills" class="content-section" style="display: none;">
+                <div class="bills-container">
+                <header class="bills-header">
+                    <h2>Manage Bills</h2>
+                </header>
+            
+                <!-- Unique table ID for bills -->
+                <table id="bills-table">
+                    <thead>
+                    <tr>
+                        <th>Bill ID</th>
+                        <th>Customer Name</th>
+                        <th>Product with Quantity</th>
+                        <th>Amount</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                    </thead>
+                    <tbody id="bills-table-body">      
+                    <!-- JS will dynamically insert bill rows here -->
+                    </tbody>
+                </table>
+                </div>
+            </div>
+  
+               
+
+            <!-- Customer Content -->
+            <div id="customer" class="content-section" style="display: none;">
+
+                    <div class="customer-container">
+                        <header class="customer-header">
+                            <h2>Manage Customers</h2>
+                        </header>
+                        
+                        <div class="customer-header-section">
+                            <div>
+                                <button class="button-home" onclick="openCustomerForm()">New Customer</button>
+                            </div>
+    
+                            
+                            <div class="customer-header-section-item">
+                                <label for="search">Search Customer</label>
+                                <input type="text" id="search" placeholder="Search Customer" onkeyup="searchCustomer()">
+                            </div>
+        
+                            <!-- <div class="customer-header-section-item">
+                                <label for="city">Select City</label>
+                                <select id="city" onchange="filterByCity()">
+                                    <option value="all">All</option>
+                
+                                </select>
+                            </div>  -->
+                        </div>
+                
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>#</th>
+                                    <th>Customer Name</th>
+                                    <th>Address</th>
+                                    <th>Mobile</th>
+                                    <th>Opening Dues</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="customer-table-body">
+                                <!-- Customers will be rendered here -->
+                            </tbody>
+                        </table>
+                
+                        <!-- Pagination Buttons -->
+                        <div class="pagination">
+                            <button onclick="prevPage()" id="prevBtn" disabled>Previous</button>
+                            <span id="page-number">Page 1</span>
+                            <button onclick="nextPage()" id="nextBtn">Next</button>
+                        </div>
+                    </div>
+
+                    <!-- Pop-up Form -->
+                    <form id="customerForm" class="form-popup">
+                        <div class="form-container">
+                            <h2>Add New Customer</h2>
+                            <label for="custName">Customer Name</label>
+                            <input type="text" id="custName" placeholder="Enter Customer Name" required>
+                
+                            <label for="custCity">Address</label>
+                            <input type="text" id="custCity" placeholder="Enter City" required>
+                
+                            <label for="custMobile">Mobile</label>
+                            <input type="tel" id="custMobile" placeholder="Enter Mobile" maxlength="10" pattern="[0-9]{10}" required>
+                
+                            <label for="custDues">Dues</label>
+                            <input type="number" id="custDues" placeholder="Enter Dues" required>
+                
+                            <div class="btn-group">
+                                <button onclick="addCustomer()">Add</button>
+                                <button onclick="closeCustomerForm()">Cancel</button>
+                            </div>
+                        </div>
+                    </form>
+
+                    <!-- FORM FOR EDITING CUSTOMER DETAILS -->
+                     
+                    <form id="editCustomerForm" class="form-popup" style="display: none;">
+                        <div class="form-container">
+                            <h2>Edit Customer</h2>
+                            
+                            <input type="hidden" id="editCustId"> <!-- Hidden field for customer ID -->
+                            
+                            <label for="editCustName">Customer Name</label>
+                            <input type="text" id="editCustName" placeholder="Enter Customer Name" required>
+
+                            <label for="editCustCity">City</label>
+                            <input type="text" id="editCustCity" placeholder="Enter City" required>
+
+                            <label for="editCustMobile">Mobile</label>
+                            <input type="tel" id="editCustMobile" placeholder="Enter Mobile" maxlength="10" pattern="[0-9]{10}" required>
+
+                            <label for="editCustDues">Dues</label>
+                            <input type="number" id="editCustDues" placeholder="Enter Dues" required>
+
+                            <div class="btn-group">
+                                <button type="button" onclick="updateCustomer()">Update</button>
+                                <button type="button" onclick="closeEditCustomerForm()">Cancel</button>
+                            </div>
+                        </div>
+                    </form>
+            
+            </div>
+
+            
+            <!-- Salary Content -->
+            <div id="salary" class="content-section" style="display: none;">
+
+                <div class="salary-container">
+                    <header class="salary-header">
+                        <h2>Manage Labors</h2>
+                    </header>
+                    <!-- Header Section -->
+                    <div class="salary-header-section">
+                        
+                        <div>
+                            <button class="button-home" onclick="openLaborForm()">Add Labor</button>
+                        </div>
+            
+                        <div class="customer-header-section-item">
+                            <label for="search">Search Labor</label>
+                            <input type="text" id="search-labor" placeholder="Search Labor" onkeyup="searchLabor()">
+                        </div>
+    
+                        <!-- <div class="customer-header-section-item">
+                            <label for="city">Select City</label>
+                            <select id="city" onchange="filterByLaborCity()">
+                                <option value="all">All</option>
+                                <option value="Kolhapur">Kolhapur</option>                                    
+                                <option value="Yavluj">Yavluj</option>
+                            </select>
+                        </div>  -->
+                    </div>
+            
+                    <!-- Labor Table -->
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Labor Name</th>
+                                <th>Address</th>
+                                <th>Mobile</th>
+                                <th>Salary</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="labor-table-body">
+                            <!-- Laborers will be rendered here -->
+                        </tbody>
+                    </table>
+            
+                    <!-- Pagination Buttons -->
+                    <div class="pagination">
+                        <button onclick="prevLaborPage()" id="prevLaborBtn" disabled>Previous</button>
+                        <span id="labor-page-number">Page 1</span>
+                        <button onclick="nextPanextLaborPagege()" id="nextLaborBtn" >Next</button>
+                    </div>
+                   
+                </div>
+            
+                <!-- Pop-up Form for Adding Labor -->
+                
+                <form id="laborForm" class="form-popup" style="display: none;">
+                    <div class="form-container">
+                        <h2>Add New Labor</h2>
+                        
+                        <label for="laborName">Name</label>
+                        <input type="text" id="laborName" placeholder="Enter Labor Name" required>
+                
+                        <label for="laborCity">Address</label>
+                        <input type="text" id="laborCity" placeholder="Enter City" required>
+                
+                        <label for="laborMobile">Mobile</label>
+                        <input type="tel" id="laborMobile" placeholder="Enter Mobile" maxlength="10" pattern="[0-9]{10}" required>
+                
+                        <label for="laborSalary">Salary</label>
+                        <input type="number" id="laborSalary" placeholder="Enter Salary" required>
+                
+                        <div class="btn-group">
+                            <button onclick="addLabor()">Add</button>
+                            <button onclick="closeLaborForm()">Cancel</button>
+                        </div>
+                    </div>
+                </form>
+
+                <form id="editLaborForm" class="form-popup" style="display: none;">
+                    <div class="form-container">
+                        <h2>Edit Labor</h2>
+                        
+                        <input type="hidden" id="editLaborId"> <!-- Hidden field for labor ID -->
+                        
+                        <label for="editLaborName">Labor Name</label>
+                        <input type="text" id="editLaborName" placeholder="Enter Labor Name" required>
+                
+                        <label for="editLaborCity">Address</label>
+                        <input type="text" id="editLaborCity" placeholder="Enter City" required>
+                
+                        <label for="editLaborMobile">Mobile</label>
+                        <input type="tel" id="editLaborMobile" placeholder="Enter Mobile" maxlength="10" pattern="[0-9]{10}" required>
+                
+                        <label for="editLaborSalary">Salary</label>
+                        <input type="number" id="editLaborSalary" placeholder="Enter Salary" required>
+                
+                        <div class="btn-group">
+                            <button type="button" onclick="updateLabor()">Update</button>
+                            <button type="button" onclick="closeEditLaborForm()">Cancel</button>
+                        </div>
+                    </div>
+                </form>
+                
+                <form id="salaryReceiptForm" class="form-popup" style="display: none;">
+                    <div class="form-container">
+                        <h2>Generate Salary Receipt</h2>
+                
+                        <input type="hidden" id="salaryLaborId">
+                
+                        <label>Labor Name</label>
+                        <input type="text" id="salaryLaborName" readonly>
+                
+                        <label>Mobile Number</label>
+                        <input type="text" id="salaryLaborMobile" readonly>
+                
+                        <label>Salary Amount</label>
+                        <input type="number" id="salaryAmount" required>
+                
+                        <label for="fromDate">From Date</label>
+                        <input type="date" id="fromDate" required>
+                
+                        <label for="toDate">To Date</label>
+                        <input type="date" id="toDate" required>
+                
+                        <div class="btn-group">
+                            <button type="button" onclick="submitSalaryReceipt()">Submit</button>
+                            <button type="button" onclick="closeSalaryReceiptForm()">Cancel</button>
+                        </div>
+                    </div>
+                </form>
+
+            </div>
+            
+
+            <!-- Reports Content --> 
+            <div id="reports" class="content-section" style="display: none;">
+                <div class="reports-container">
+                    <header class="reports-header">
+                        <h1>Reports</h1>
+                    </header>
+            
+                    <!-- Main Report Options -->
+                    <section id="report-options-section" class="reports-section">
+                        <h2>Customer Sales Report</h2>
+                        <button class="btn-blue" onclick="showCustomerReportForm()">Generate Sales Report</button>
+                        <div id="sales-report"></div>
+            
+                        <h2>Labor Salary Report</h2>
+                        <button class="btn-blue" onclick="showLaborReportForm()">Generate Labor Report</button>
+                        <div id="salary-report"></div>
+                    </section>
+            
+                    <!-- Customer Sales Report Form -->
+                    <section id="customer-reports-section" class="customer-reports-section" style="display: none;">
+                        <h2>Customer Sales Report</h2>
+                        <form id="customer-sales-form" onsubmit="event.preventDefault(); generateCustomerSalesReport();">
+                            <div class="form-group">
+                                <label for="report-customer-select">Select Customer:</label>
+                                <select id="report-customer-select" onchange="loadCustomerDetailsForReport()" required>
+                                    <option value="">-- Select a Customer --</option>
+                                    <!-- JS will populate options -->
+                                </select>
+                            </div>
+            
+                            <div class="form-group">
+                                <label for="report-customer-contact">Mobile:</label>
+                                <input type="text" id="report-customer-contact" readonly />
+                            </div>
+            
+                            <div class="form-group">
+                                <label for="report-customer-address">Address:</label>
+                                <textarea id="report-customer-address" rows="2" readonly></textarea>
+                            </div>
+            
+                            <div class="report-date-range-container">
+                                <div class="form-group">
+                                    <label for="from-date">From Date:</label>
+                                    <input type="date" id="from-date" required />
+                                </div>
+            
+                                <div class="form-group">
+                                    <label for="to-date">To Date:</label>
+                                    <input type="date" id="to-date" required />
+                                </div>
+                            </div>
+            
+                            <button type="submit" class="btn-blue">Generate Report</button>
+                        </form>
+            
+                        <div id="sales-report-result"></div>
+            
+                        <button type="button" class="btn-red" onclick="backToReportMain()">Back</button>
+                    </section>
+            
+                    <!-- Labor Report Section -->
+                    <section id="labor-reports-section" class="labor-reports-section" style="display: none;">
+                        <h2>Labor Salary Report</h2>
+                    
+                        <form id="labor-report-form" onsubmit="event.preventDefault(); generateLaborSalaryReport();">
+                            <div class="form-group">
+                                <label for="report-labor-select">Select Labor:</label>
+                                <select id="report-labor-select" onchange="loadLaborDetailsForReport()" required>
+                                    <option value="">-- Select Labor --</option>
+                                    <!-- Options will be loaded via JS -->
+                                </select>
+                            </div>
+                    
+                            <div class="form-group">
+                                <label for="report-labor-mobile">Mobile:</label>
+                                <input type="text" id="report-labor-mobile" readonly />
+                            </div>
+                    
+                            <div class="form-group">
+                                <label for="report-labor-city">City:</label>
+                                <input type="text" id="report-labor-city" readonly />
+                            </div>
+                    
+                            <div class="report-date-range-container">
+                                <div class="form-group">
+                                    <label for="labor-from-date">From Date:</label>
+                                    <input type="date" id="labor-from-date" required />
+                                </div>
+                    
+                                <div class="form-group">
+                                    <label for="labor-to-date">To Date:</label>
+                                    <input type="date" id="labor-to-date" required />
+                                </div>
+                            </div>
+                    
+                            <button type="submit" class="btn-blue">Generate Report</button>
+                        </form>
+                    
+                        <div id="labor-report-result"></div>
+                        <button type="button" class="btn-red" onclick="backToReportMain()">Back</button>
+                    </section>
+                    
+                    
+                </div>
+            </div>
+            
+
+                            
+        </div>
+    </div>
+
+
+
+    <!-- ALL JS SCRIPTS FOR DATABASE INTERACTION OF EACH SECTION -->
+
+    <script src="javascript-backend-files\customer.js"></script>
+    <script src="javascript-backend-files\labor.js"></script>
+    <script src="javascript-backend-files\sales.js"></script>
+    <script src="javascript-backend-files\report.js"></script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.29/jspdf.plugin.autotable.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/0.4.1/html2canvas.min.js"></script> 
+
+    
+
+</body>
+</html>
